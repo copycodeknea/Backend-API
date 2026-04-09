@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from '@inertiajs/react';
+import { useTheme } from '@/Context/ThemeContext';
 
-export default function AuthLayout({ children, title, description }) {
+export default function AuthLayout({ children, title, subtitle }) {
+    const { theme, toggleTheme } = useTheme();
     return (
-        <div className="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+        <div className="bg-surface dark:bg-[#0f1117] font-body text-on-surface dark:text-gray-200 min-h-screen flex flex-col">
             <main className="flex-grow flex items-stretch min-h-screen">
                 {/* Visual Sidebar (Left Column) */}
                 <section className="hidden lg:flex w-1/2 relative flex-col justify-between p-12 overflow-hidden bg-[#003461]">
@@ -14,7 +16,7 @@ export default function AuthLayout({ children, title, description }) {
                                 {title}
                             </h1>
                             <p className="mt-6 text-[#a3c9ff] text-lg leading-relaxed">
-                                {description}
+                                {subtitle}
                             </p>
                         </div>
                     </div>
@@ -40,10 +42,17 @@ export default function AuthLayout({ children, title, description }) {
                 </section>
 
                 {/* Right Column (Form Area) */}
-                <section className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12 bg-[#f8f9fa]">
+                <section className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12 bg-[#f8f9fa] dark:bg-[#161821] relative">
+                    <button
+                        onClick={toggleTheme}
+                        className="absolute top-6 right-6 w-10 h-10 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                        title="Toggle theme"
+                    >
+                        {theme === 'dark' ? '☀️' : '🌙'}
+                    </button>
                     <div className="w-full max-w-[440px] flex flex-col">
                         <div className="lg:hidden mb-12 flex justify-center">
-                            <span className="text-2xl font-headline font-black text-[#003461] tracking-tighter">The Curator</span>
+                            <span className="text-2xl font-headline font-black text-[#003461] dark:text-blue-400 tracking-tighter">The Curator</span>
                         </div>
                         {children}
                     </div>
@@ -51,11 +60,11 @@ export default function AuthLayout({ children, title, description }) {
             </main>
 
             {/* Global Footer */}
-            <footer className="bg-[#edeeef] w-full py-8 mt-auto flex flex-col md:flex-row justify-between items-center px-12 gap-4">
-                <p className="font-inter text-xs uppercase tracking-widest text-[#51606f]">© 2026 The Digital Curator. All rights reserved.</p>
+            <footer className="bg-[#edeeef] dark:bg-[#161821] dark:border-t dark:border-gray-800 w-full py-8 mt-auto flex flex-col md:flex-row justify-between items-center px-12 gap-4">
+                <p className="font-inter text-xs uppercase tracking-widest text-[#51606f] dark:text-gray-500">© 2026 The Digital Curator. All rights reserved.</p>
                 <nav className="flex gap-6">
-                    <a className="font-inter text-xs uppercase tracking-widest text-[#51606f] hover:underline" href="#">Terms</a>
-                    <a className="font-inter text-xs uppercase tracking-widest text-[#51606f] hover:underline" href="#">Privacy</a>
+                    <a className="font-inter text-xs uppercase tracking-widest text-[#51606f] dark:text-gray-500 hover:underline" href="#">Terms</a>
+                    <a className="font-inter text-xs uppercase tracking-widest text-[#51606f] dark:text-gray-500 hover:underline" href="#">Privacy</a>
                 </nav>
             </footer>
         </div>

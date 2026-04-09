@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { useTheme } from '@/Context/ThemeContext';
 
-export default function AuthenticatedLayout({ children, headerTitle = "Dashboard" }) {
+export default function AuthenticatedLayout({ children, headerTitle = "Dashboard", onSearch }) {
     const { auth } = usePage().props;
     const { dark, toggleTheme } = useTheme();
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -60,8 +60,8 @@ export default function AuthenticatedLayout({ children, headerTitle = "Dashboard
                 )}
                 <nav className="flex flex-col gap-0.5">
                     <NavLink href={route('dashboard')} active={route().current('dashboard')} icon="space_dashboard" collapsed={sidebarCollapsed}>Dashboard</NavLink>
-                    <NavLink href="#" icon="query_stats" collapsed={sidebarCollapsed}>Analytics</NavLink>
-                    <NavLink href="#" icon="inventory_2" collapsed={sidebarCollapsed}>Archive</NavLink>
+                    <NavLink href={route('analytics')} active={route().current('analytics')} icon="query_stats" collapsed={sidebarCollapsed}>Analytics</NavLink>
+                    <NavLink href={route('archive')} active={route().current('archive')} icon="inventory_2" collapsed={sidebarCollapsed}>Archive</NavLink>
                 </nav>
 
                 <div className="my-4 h-px bg-gray-100 dark:bg-gray-800 mx-3" />
@@ -118,6 +118,7 @@ export default function AuthenticatedLayout({ children, headerTitle = "Dashboard
                                 className="bg-transparent border-none text-sm focus:ring-0 w-56 placeholder-gray-300 dark:placeholder-gray-600 text-gray-700 dark:text-gray-300 p-0"
                                 onFocus={() => setIsSearchFocused(true)}
                                 onBlur={() => setIsSearchFocused(false)}
+                                onChange={e => onSearch && onSearch(e.target.value)}
                             />
                             <kbd className="hidden sm:inline-flex text-[10px] text-gray-300 dark:text-gray-600 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-md px-1.5 py-0.5 font-mono">⌘K</kbd>
                         </div>
